@@ -1,6 +1,7 @@
 require('dotenv').config()
 const express = require('express')
 const cors    = require('cors')
+const path    = require('path')
 
 const expensesRouter = require('./routes/expenses')
 const aiRouter       = require('./routes/ai')
@@ -13,7 +14,11 @@ app.use(express.json({ limit: '20mb' }))
 
 app.use('/api/expenses', expensesRouter)
 app.use('/api/ai',       aiRouter)
-
 app.get('/api/health', (_, res) => res.json({ ok: true }))
 
-app.listen(PORT, () => console.log(`Backend running on http://localhost:${PORT}`))
+// 生产环境托管前端静态文件
+const dist = path.join(__dirname, '../dist')
+app.use(express.static(dist))
+app.get('*', (_, res) => res.sendFile(path.join(dist, 'index.html')))
+
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`))
