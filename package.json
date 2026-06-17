@@ -1,0 +1,19 @@
+{
+  "name": "ai-expense-assistant",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^2.7.16",
+    "vue-router": "^3.6.5",
+    "vue-template-compiler": "^2.7.16",
+    "vuex": "^3.6.2"
+  },
+  "devDependencies": {
+    "vite": "^4.5.3",
+    "vite-plugin-vue2": "^2.0.3"
+  }
+}
